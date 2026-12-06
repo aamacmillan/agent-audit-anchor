@@ -1,0 +1,78 @@
+[project]
+name = "agent-audit-anchor"
+version = "0.1.0"
+description = "Tamper-evident AI agent audit logs, anchored to Bitcoin with OpenTimestamps."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Anna A. MacMillan" }]
+keywords = [
+    "ai-agents",
+    "audit-log",
+    "opentimestamps",
+    "bitcoin",
+    "provenance",
+    "ai-governance",
+    "tamper-evident",
+    "merkle-tree",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11", "pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+audit-anchor = "agent_audit_anchor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/aamacmillan/agent-audit-anchor"
+Issues = "https://github.com/aamacmillan/agent-audit-anchor/issues"
+Changelog = "https://github.com/aamacmillan/agent-audit-anchor/blob/main/CHANGELOG.md"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+addopts = "-q --cov=agent_audit_anchor --cov-report=term-missing --cov-fail-under=85 -m 'not live'"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "live: contacts public OpenTimestamps calendars and is not run by default",
+]
+
+[tool.coverage.run]
+source = ["agent_audit_anchor"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+mypy_path = "src"
+files = ["src/agent_audit_anchor"]
+warn_unused_ignores = true
+show_error_codes = true
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

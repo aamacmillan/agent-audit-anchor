@@ -1,0 +1,6 @@
+agent-audit-anchor
+Copyright 2026 Anna A. MacMillan
+
+This product includes an independent implementation of the OpenTimestamps
+detached proof file format. The implementation follows the public description
+of that format. This package does not include the OpenTimestamps client.
